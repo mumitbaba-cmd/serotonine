@@ -6,7 +6,7 @@
 
 "Button_Hide_Logs_Title" = "Log'u Sakla";
 
-"Button_Jailbreak_Title" = "Jailbreak";
+"Button_Jailbreak_Title" = "Jailbreaklemeye Başla";
 
 "Button_Remove_Jailbreak" = "Jailbreak'i Sil";
 
@@ -28,9 +28,9 @@
 
 "Button_Update_Environment" = "Update Environment";
 
-"Bypassing PAC" = "PAC Baypaslanıyor";
+"Bypassing PAC" = "PAC Bypasslanıyor";
 
-"Bypassing PPL" = "PPL Baypaslanıyor";
+"Bypassing PPL" = "PPL Bypasslanıyor";
 
 "Changelog_Unavailable_Text" = "Güncelleme Günlüğü Mevcut Değil";
 
@@ -42,11 +42,11 @@
 
 "Credits_Button_Source_Code" = "Kaynak Kodu";
 
-"Credits_Footer_Dopamine_Version %@\nOS:%@" = "Dopamine version %@\n%@";
+"Credits_Footer_Dopamine_Version %@\nOS:%@" = "Seratonine version %@\n%@";
 
 "Credits_Header_Special_Thanks" = "Teşekkürler:";
 
-"Credits_Made_By" = "opa334 ve évelyne tarafından yapılmıştır";
+"Credits_Made_By" = "opa334 tarafından yapılıp v1ku tarafından kopyalanmıştır.";
 
 "Credits_Made_By_Subheadline" = "Arayüz sourcelocation tarafından\nLogo ve simge xerus tarafından";
 
@@ -90,7 +90,7 @@
 
 "Patchfinding" = "Patchfinding Yapılıyor";
 
-"PM_Reinstall_Done_Text" = "The selected package managers have been reinstalled";
+"PM_Reinstall_Done_Text" = "Seçili yöneticiler yeniden indirildi";
 
 "Rebuilding TrustCache" = "TrustCache Yeniden İnşa Ediliyor";
 
@@ -106,19 +106,19 @@
 
 "Status_Title_Jailbreaking" = "Jailbreak Yapılıyor";
 
-"Status_Title_Jailbroken" = "Jailbreakli";
+"Status_Title_Jailbroken" = "Jailbreaklendi";
 
-"Status_Title_Select_Package_Managers" = "Paket Yöneticisi Seçin";
+"Status_Title_Select_Package_Managers" = "Paket Yöneticisi Seç";
 
 "Status_Title_Unsuccessful" = "Başarısız";
 
 "Success_Rate %@%% (%lld/%lld)" = "Başarı oranı: %@%% (%lld/%lld)";
 
-"Title_Changelog" = "Sürüm Günlüğü";
+"Title_Changelog" = "Degistirilen ozellikler";
 
-"Title_Made_By" = "by opa334, évelyne\nUI by sourceloc\nBased on Fugu15";
+"Title_Made_By" = "by opa334, v1ku\nUI by sourceloc\nBased on Dopamine";
 
-"Title_Supported_iOS_Versions" = "iOS 15.0 - 15.4.1 | A12 - A15, M1";
+"Title_Supported_iOS_Versions" = "iOS 15.0 ile 15.4.1 arası | A12,A15 ve M1";
 
 "Update_Log_Hint_Scrollable" = "Log görünümü kaydırılabilir";
 
@@ -128,29 +128,29 @@
 
 "Update_Status_Subtitle_Please_Wait" = "Dosyaların indirilmesi biterken lütfen bekleyiniz";
 
-"Update_Status_Subtitle_Restart_Soon" = "Cihaz az sonra yeniden başlatılacaktır";
+"Update_Status_Subtitle_Restart_Soon" = "Cihaz yeniden başlatılacak.Bekleyin";
 
 "Alert_Button_Uninstall" = "Uninstall";
 
 "Alert_Tweak_Injection_Toggled_Body" = "A userspace reboot is neccessary to apply the changes. Do you want to do it now?";
 
-"Popup_Change_Mobile_Password_Title" = "Change Mobile Password";
+"Popup_Change_Mobile_Password_Title" = "Sudo şifresini gir";
 
-"Settings_Remove_Jailbreak_Alert_Body" = "Removing jailbreak will delete all jailbreak-related files, but all regular apps, files and data will be kept. Are you sure you want to continue? You can't undo this action.";
+"Settings_Remove_Jailbreak_Alert_Body" = "Jailbreak'i kaldırmak, jailbreak ile ilgili tüm dosyaları silecektir; ancak normal uygulamalarınız, dosyalarınız ve verileriniz korunacaktır. Devam etmek istediğinizden emin misiniz? Bu işlemi geri alamazsınız..";
 
-"Settings_Remove_Jailbreak_Alert_Title" = "Remove Jailbreak";
+"Settings_Remove_Jailbreak_Alert_Title" = "Jailbreaki Kaldır";
 
-"Settings_Tweak_Injection_Toggled_Alert_Title" = "Userspace Reboot Required";
+"Settings_Tweak_Injection_Toggled_Alert_Title" = "Userspace in yeniden başlaması gerekiyor";
 
 "Select_Package_Managers_Install_Message" = "If you are unsure which one to select, select Sileo";
 
-"Select_Package_Managers_Reinstall_Message" = "Select package managers to reinstall";
+"Select_Package_Managers_Reinstall_Message" = "İndireceğin paket yöneticilerini seç";
 
-"Reinstall" = "Reinstall";
+"Reinstall" = "Tekrardan İndir";
 
-"Continue" = "Continue";
+"Continue" = "Devam Et";
 
-"Close" = "Close";
+"Close" = "Kapat";
 
 "Title_Mismatching_Environment_Version" = "Mismatching Environment Version";
 
