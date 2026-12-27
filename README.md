@@ -1,7 +1,7 @@
-<img src="https://github.com/opa334/Dopamine/assets/52459150/ed04dd3e-d879-456d-9aa3-d4ed44819c7e" width="64" />
+<img src="https://github.com/mumitbaba-cmd/serotonine/blob/1.x/Dopamine/Dopamine/Assets.xcassets/AppIcon.appiconset/1024.png" width="64" />
 
-# Dopamine
+# Serotonine
 
 Rootless arm64e jailbreak for iOS 15.0 - 15.4.1. More details will follow here soon.
 
-Official website / download: https://ellekit.space/dopamine/
+
