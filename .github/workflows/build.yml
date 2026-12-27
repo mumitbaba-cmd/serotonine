@@ -1,48 +1,52 @@
-name: Build Serotonine (Dopamine)
+name: Build Serotonine IPA
 
 on:
   workflow_dispatch:
-    inputs:
-      branch_info:
-        description: "Test run note"
-        required: false
-        default: "manual"
+  push:
+    branches: [ "1.x", "main" ]
 
 jobs:
   build:
-    runs-on: macos-latest
-    timeout-minutes: 30
+    runs-on: macos-14
+
     steps:
-      - name: Checkout with submodules
+      - name: Checkout repository
         uses: actions/checkout@v4
         with:
           submodules: recursive
 
-      - name: Check environment
+      - name: Install dependencies
         run: |
-          sw_vers
-          xcodebuild -version
-          ls -la
+          brew install ldid dpkg
+
+      - name: Install Theos & Patched SDKs
+        run: |
+          git clone --recursive https://github.com $HOME/theos
+          curl -LO https://github.com
+          unzip -q master.zip
+          mv sdks-master/*.sdk $HOME/theos/sdks/
+          rm -rf master.zip sdks-master
+
+      - name: Fix script permissions
+        run: |
+          chmod +x BaseBin/*.sh jbupdate.sh || true
+          chmod -R +x Tools || true
 
       - name: Build Serotonine
+        env:
+          THEOS: /Users/runner/theos
         run: |
-          if [ -f "./build.sh" ]; then
-            chmod +x ./build.sh
-            ./build.sh
-          else
-            echo "Hata: ./build.sh bulunamadi." >&2
-            exit 1
-          fi
+          make
 
-      - name: Collect outputs
+      - name: Locate & Collect IPA / TIPA
         run: |
-          mkdir -p artifacts_out
-          find . -maxdepth 4 \( -name "*.tipa" -o -name "*.ipa" \) -not -path "./artifacts_out/*" -print -exec cp -f {} artifacts_out/ \;
-          ls -lh artifacts_out/
+          mkdir -p release_out
+          find . -maxdepth 4 \( -name "*.ipa" -o -name "*.tipa" \) -exec cp {} release_out/ \;
+          ls -la release_out
 
-      - name: Upload artifacts
+      - name: Upload Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: serotonine-tipa
-          path: artifacts_out/*
+          name: Serotonine-IPA
+          path: release_out/*
           if-no-files-found: error
