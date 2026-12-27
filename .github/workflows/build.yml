@@ -1,0 +1,50 @@
+name: Build Serotonine (Dopamine)
+
+on:
+  workflow_dispatch:
+    inputs:
+      branch_info:
+        description: "Test run note"
+        required: false
+        default: "manual"
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout with submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Check environment
+        run: |
+          sw_vers
+          xcodebuild -version
+          ls -la
+
+      - name: Find build scripts
+        run: |
+          find . -maxdepth 3 -iname "*build*" -o -iname "Makefile"
+
+      - name: Build (placeholder - check repo script first)
+        run: |
+          if [ -f "./build.sh" ]; then
+            chmod +x ./build.sh
+            ./build.sh
+          elif [ -f "./Makefile" ]; then
+            make -n || true
+          else
+            echo "Otomatik build script bulunamadi, proje yapisi kontrol edilmeli."
+          fi
+
+      - name: Upload artifacts (if any)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dopamine-build-outputs
+          path: |
+            **/*.ipa
+            **/*.tipa
+            build/**
+          if-no-files-found: ignore
