@@ -11,6 +11,7 @@ on:
 jobs:
   build:
     runs-on: macos-latest
+    timeout-minutes: 25
     steps:
       - name: Checkout with submodules
         uses: actions/checkout@v4
@@ -27,19 +28,22 @@ jobs:
         run: |
           find . -maxdepth 3 -iname "*build*" -o -iname "Makefile"
 
-      - name: Build (placeholder - check repo script first)
+      - name: Build
         run: |
           if [ -f "./build.sh" ]; then
             chmod +x ./build.sh
             ./build.sh
-          elif [ -f "./Makefile" ]; then
-            make -n || true
           else
-            echo "Otomatik build script bulunamadi, proje yapisi kontrol edilmeli."
+            echo "Hata: ./build.sh bulunamadi." >&2
+            exit 1
           fi
 
-      - name: Upload artifacts (if any)
-        if: always()
+      - name: Verify outputs
+        run: |
+          ls -la build/ 2>/dev/null || true
+          find . -maxdepth 4 \( -name "*.ipa" -o -name "*.tipa" \) -print -quit | grep -q .
+
+      - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
           name: dopamine-build-outputs
@@ -47,4 +51,4 @@ jobs:
             **/*.ipa
             **/*.tipa
             build/**
-          if-no-files-found: ignore
+          if-no-files-found: error
