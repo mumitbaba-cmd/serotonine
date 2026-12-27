@@ -11,7 +11,7 @@ on:
 jobs:
   build:
     runs-on: macos-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
       - name: Checkout with submodules
         uses: actions/checkout@v4
@@ -24,11 +24,7 @@ jobs:
           xcodebuild -version
           ls -la
 
-      - name: Find build scripts
-        run: |
-          find . -maxdepth 3 -iname "*build*" -o -iname "Makefile"
-
-      - name: Build
+      - name: Build Serotonine
         run: |
           if [ -f "./build.sh" ]; then
             chmod +x ./build.sh
@@ -38,17 +34,15 @@ jobs:
             exit 1
           fi
 
-      - name: Verify outputs
+      - name: Collect outputs
         run: |
-          ls -la build/ 2>/dev/null || true
-          find . -maxdepth 4 \( -name "*.ipa" -o -name "*.tipa" \) -print -quit | grep -q .
+          mkdir -p artifacts_out
+          find . -maxdepth 4 \( -name "*.tipa" -o -name "*.ipa" \) -not -path "./artifacts_out/*" -print -exec cp -f {} artifacts_out/ \;
+          ls -lh artifacts_out/
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: dopamine-build-outputs
-          path: |
-            **/*.ipa
-            **/*.tipa
-            build/**
+          name: serotonine-tipa
+          path: artifacts_out/*
           if-no-files-found: error
